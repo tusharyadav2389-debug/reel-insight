@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reel Insights</title>
+    <style>
+        /* INSTAGRAM UI STYLING */
+        :root {
+            --bg-black: #000000;
+            --text-white: #ffffff;
+            --text-gray: #a8a8a8;
+            --border-gray: #262626;
+            --ig-purple: #a133f1;
+            --ig-pink: #e1306c;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px; /* Mobile width */
+            padding-bottom: 50px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-black);
+            z-index: 10;
+        }
+
+        .header h2 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        /* THUMBNAIL AREA */
+        .reel-preview {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .thumbnail {
+            width: 140px;
+            height: 240px;
+            background: #333; /* Placeholder for your image */
+            border-radius: 8px;
+            margin: 0 auto;
+            object-fit: cover;
+        }
+
+        .reel-caption {
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .reel-meta {
+            color: var(--text-gray);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* TOP STATS BAR */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .stat-item {
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .stat-icon { font-size: 18px; margin-bottom: 5px; }
+
+        /* SECTIONS */
+        .section {
+            padding: 20px 15px;
+            border-bottom: 8px solid #121212; /* Thick IG divider */
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .row .label { color: var(--text-white); }
+        .row .value { font-weight: 400; }
+
+        /* CIRCLE CHART REPLICA */
+        .chart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid var(--ig-purple); /* Simplified representation */
+            border-radius: 50%;
+        }
+
+        .chart-inner {
+            text-align: center;
+        }
+
+        .chart-label { font-size: 12px; color: var(--text-gray); }
+        .chart-number { font-size: 28px; font-weight: 700; }
+
+        /* PROGRESS BARS (Sources/Audience) */
+        .progress-container { margin: 15px 0; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+        .bar-bg { background: #262626; height: 6px; border-radius: 3px; width: 100%; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--ig-pink), var(--ig-purple)); }
+
+        /* PILLS */
+        .pills { display: flex; gap: 10px; margin-bottom: 20px; }
+        .pill { 
+            background: #262626; 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            font-size: 13px; 
+            font-weight: 600;
+        }
+        .pill.active { background: #363636; border: 1px solid #555; }
+
+        /* DATA EDITING PANEL (Hidden by default, shown for you) */
+        #admin-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1a1a1a;
+            padding: 10px;
+            border-top: 2px solid var(--ig-purple);
+            display: none; /* Change to 'block' to see the editor */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span>✕</span>
+        <h2>Reel insights</h2>
+        <span>•••</span>
+    </div>
+
+    <div class="reel-preview">
+        <img src="https://via.placeholder.com/140x240" class="thumbnail" alt="Reel">
+        <div class="reel-caption" id="val-caption">Comment CUTE to receive automatic links 🔗</div>
+        <div class="reel-meta">27 September 2025 • Duration 0:54</div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item"><div>❤️</div><b id="val-likes-k">14K</b></div>
+        <div class="stat-item"><div>💬</div><b id="val-comments-k">3.2K</b></div>
+        <div class="stat-item"><div>✈️</div><b id="val-shares-k">7.1K</b></div>
+        <div class="stat-item"><div>🔄</div><b id="val-reposts-k">432</b></div>
+        <div class="stat-item"><div>🔖</div><b id="val-saves-k">4.5K</b></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">Overview ⓘ</span>
+        </div>
+        <div class="row"><span class="label">Views</span><span class="value" id="val-views">580,366</span></div>
+        <div class="row"><span class="label">Watch time</span><span class="value" id="val-watchtime">99d 14h 55m 49s</span></div>
+        <div class="row"><span class="label">Interactions</span><span class="value" id="val-interactions">29,176</span></div>
+        <div class="row"><span class="label">Profile activity</span><span class="value" id="val-profile">2,579</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Views ⓘ</span></div>
+        <div class="chart-container">
+            <div class="chart-inner">
+                <div class="chart-label">Views</div>
+                <div class="chart-number" id="val-views-circle">580,366</div>
+            </div>
+        </div>
+        <div class="row"><span class="label">● Followers</span><span class="value">0.1%</span></div>
+        <div class="row"><span class="label">● Non-followers</span><span class="value">99.9%</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Top sources of views</span></div>
+        <div class="progress-container">
+            <div class="progress-label"><span>Explore</span><span>76.9%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 76.9%;"></div></div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-label"><span>Reels tab</span><span>19.5%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 19.5%;"></div></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Audience ⓘ</span></div>
+        <div class="pills">
+            <div class="pill active">Gender</div>
+            <div class="pill">Country</div>
+            <div class="pill">Age</div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-label"><span>Men</span><span>9.7%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 9.7%; background: var(--ig-pink);"></div></div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-label"><span>Women</span><span>90.3%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 90.3%;"></div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* DATA CONTROL CENTER 
+       Change the values below to update the website!
+    */
+    const myData = {
+        views: "650,000",
+        likes: "18K",
+        shares: "8.2K",
+        interactions: "32,450",
+        watchTime: "105d 10h 12m 05s"
+    };
+
+    // This function applies your data to the page
+    function updatePage() {
+        document.getElementById('val-views').innerText = myData.views;
+        document.getElementById('val-views-circle').innerText = myData.views;
+        document.getElementById('val-likes-k').innerText = myData.likes;
+        document.getElementById('val-shares-k').innerText = myData.shares;
+        document.getElementById('val-watchtime').innerText = myData.watchTime;
+        document.getElementById('val-interactions').innerText = myData.interactions;
+    }
+
+    updatePage();
+</script>
+
+</body>
+</html>
